@@ -1,0 +1,592 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* JetBrains Mono - Monospace font for hacker aesthetic */
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/assets/fonts/JetBrainsMono[wght].woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/assets/fonts/GeistMono[wght].woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.125rem;
+
+    /* === CYBERPUNK HACKER DARK THEME === */
+    --background: 0.08 0 0;
+    --foreground: 0.92 0.18 142;
+    --card: 0.06 0 0;
+    --card-foreground: 0.92 0.18 142;
+    --popover: 0.1 0 0;
+    --popover-foreground: 0.92 0.18 142;
+    --primary: 0.85 0.2 142;
+    --primary-foreground: 0.05 0 0;
+    --secondary: 0.1 0.04 142;
+    --secondary-foreground: 0.85 0.2 142;
+    --muted: 0.12 0.02 142;
+    --muted-foreground: 0.55 0.1 142;
+    --accent: 0.7 0.22 142;
+    --accent-foreground: 0.05 0 0;
+    --destructive: 0.6 0.25 22;
+    --destructive-foreground: 0.98 0 0;
+    --border: 0.25 0.08 142;
+    --input: 0.12 0.04 142;
+    --ring: 0.75 0.2 142;
+    --chart-1: 0.85 0.2 142;
+    --chart-2: 0.6 0.15 142;
+    --chart-3: 0.4 0.1 142;
+    --chart-4: 0.75 0.25 150;
+    --chart-5: 0.9 0.15 135;
+    --sidebar: 0.06 0 0;
+    --sidebar-foreground: 0.92 0.18 142;
+    --sidebar-primary: 0.85 0.2 142;
+    --sidebar-primary-foreground: 0.05 0 0;
+    --sidebar-accent: 0.12 0.04 142;
+    --sidebar-accent-foreground: 0.85 0.2 142;
+    --sidebar-border: 0.25 0.08 142;
+    --sidebar-ring: 0.75 0.2 142;
+
+    /* Custom hacker tokens */
+    --neon-green: oklch(0.85 0.22 142);
+    --neon-bright: oklch(0.92 0.25 142);
+    --neon-dim: oklch(0.55 0.15 142);
+    --neon-dark: oklch(0.25 0.08 142);
+    --neon-glow: oklch(0.85 0.22 142 / 0.5);
+    --terminal-bg: oklch(0.05 0 0);
+    --panel-bg: oklch(0.07 0.02 142);
+    --scan-line: oklch(0.85 0.22 142 / 0.03);
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "JetBrains Mono", "Geist Mono", monospace;
+    background: oklch(0.05 0 0);
+    overflow: hidden;
+  }
+
+  ::selection {
+    background: oklch(0.85 0.22 142 / 0.3);
+    color: oklch(0.95 0.25 142);
+  }
+
+  ::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: oklch(0.06 0 0);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: oklch(0.35 0.12 142);
+    border-radius: 0;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: oklch(0.55 0.18 142);
+  }
+}
+
+/* ============================================================
+   CYBERPUNK ANIMATIONS
+   ============================================================ */
+
+@keyframes glitch-text {
+  0% {
+    clip-path: inset(40% 0 61% 0);
+    transform: translate(-2px, 0);
+  }
+  20% {
+    clip-path: inset(92% 0 1% 0);
+    transform: translate(1px, 0);
+  }
+  40% {
+    clip-path: inset(43% 0 1% 0);
+    transform: translate(-1px, 0);
+  }
+  60% {
+    clip-path: inset(25% 0 58% 0);
+    transform: translate(2px, 0);
+  }
+  80% {
+    clip-path: inset(54% 0 7% 0);
+    transform: translate(-1px, 0);
+  }
+  100% {
+    clip-path: inset(58% 0 43% 0);
+    transform: translate(0px, 0);
+  }
+}
+
+@keyframes glitch-main {
+  0%, 100% { transform: translate(0, 0); }
+  33% { transform: translate(-1px, 0); }
+  66% { transform: translate(1px, 0); }
+}
+
+@keyframes neon-pulse {
+  0%, 100% {
+    box-shadow: 0 0 5px var(--neon-glow), 0 0 10px var(--neon-glow), 0 0 20px var(--neon-glow);
+  }
+  50% {
+    box-shadow: 0 0 10px var(--neon-glow), 0 0 30px var(--neon-glow), 0 0 60px var(--neon-glow);
+  }
+}
+
+@keyframes neon-pulse-strong {
+  0%, 100% {
+    box-shadow: 0 0 10px var(--neon-glow), 0 0 30px var(--neon-glow), 0 0 60px var(--neon-glow), 0 0 100px var(--neon-glow);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 20px var(--neon-glow), 0 0 50px var(--neon-glow), 0 0 100px var(--neon-glow), 0 0 180px var(--neon-glow);
+    transform: scale(1.02);
+  }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  10% { transform: translate(-1px, -1px) rotate(-0.5deg); }
+  20% { transform: translate(1px, 0px) rotate(0.5deg); }
+  30% { transform: translate(-1px, 1px) rotate(0deg); }
+  40% { transform: translate(1px, -1px) rotate(0.5deg); }
+  50% { transform: translate(-1px, 0px) rotate(-0.5deg); }
+  60% { transform: translate(1px, 1px) rotate(0deg); }
+  70% { transform: translate(-1px, 1px) rotate(-0.5deg); }
+  80% { transform: translate(1px, 0px) rotate(0.5deg); }
+  90% { transform: translate(-1px, -1px) rotate(0deg); }
+}
+
+@keyframes avatar-speak-bob {
+  0%   { transform: translateY(0px) rotate(0deg) scale(1); }
+  8%   { transform: translateY(-4px) rotate(-1deg) scale(1.01); }
+  16%  { transform: translateY(-2px) rotate(0.5deg) scale(1.005); }
+  24%  { transform: translateY(-6px) rotate(-1.5deg) scale(1.015); }
+  32%  { transform: translateY(-3px) rotate(1deg) scale(1.01); }
+  40%  { transform: translateY(-5px) rotate(-0.8deg) scale(1.012); }
+  48%  { transform: translateY(-2px) rotate(0.3deg) scale(1.005); }
+  56%  { transform: translateY(-7px) rotate(-1.2deg) scale(1.02); }
+  64%  { transform: translateY(-4px) rotate(0.8deg) scale(1.01); }
+  72%  { transform: translateY(-3px) rotate(-0.5deg) scale(1.008); }
+  80%  { transform: translateY(-5px) rotate(1.2deg) scale(1.015); }
+  88%  { transform: translateY(-2px) rotate(-0.6deg) scale(1.005); }
+  100% { transform: translateY(0px) rotate(0deg) scale(1); }
+}
+
+@keyframes avatar-speak-sway {
+  0%   { transform: translateX(0px) skewX(0deg); }
+  15%  { transform: translateX(-3px) skewX(-0.5deg); }
+  30%  { transform: translateX(2px) skewX(0.3deg); }
+  45%  { transform: translateX(-4px) skewX(-0.7deg); }
+  60%  { transform: translateX(3px) skewX(0.5deg); }
+  75%  { transform: translateX(-2px) skewX(-0.3deg); }
+  90%  { transform: translateX(4px) skewX(0.6deg); }
+  100% { transform: translateX(0px) skewX(0deg); }
+}
+
+@keyframes avatar-speak-pulse {
+  0%, 100% { filter: brightness(1) contrast(1) saturate(1); }
+  20%       { filter: brightness(1.15) contrast(1.08) saturate(1.1); }
+  40%       { filter: brightness(1.05) contrast(1.03) saturate(1.05); }
+  60%       { filter: brightness(1.2) contrast(1.1) saturate(1.15); }
+  80%       { filter: brightness(1.08) contrast(1.05) saturate(1.08); }
+}
+
+@keyframes avatar-glow-throb {
+  0%, 100% {
+    box-shadow: 0 0 15px oklch(0.85 0.22 142 / 0.5),
+                0 0 40px oklch(0.85 0.22 142 / 0.25),
+                0 0 80px oklch(0.85 0.22 142 / 0.1);
+  }
+  25% {
+    box-shadow: 0 0 25px oklch(0.92 0.25 142 / 0.8),
+                0 0 60px oklch(0.85 0.22 142 / 0.45),
+                0 0 120px oklch(0.85 0.22 142 / 0.2);
+  }
+  50% {
+    box-shadow: 0 0 20px oklch(0.88 0.23 142 / 0.7),
+                0 0 50px oklch(0.85 0.22 142 / 0.35),
+                0 0 100px oklch(0.85 0.22 142 / 0.15);
+  }
+  75% {
+    box-shadow: 0 0 30px oklch(0.95 0.26 142 / 0.9),
+                0 0 70px oklch(0.85 0.22 142 / 0.5),
+                0 0 140px oklch(0.85 0.22 142 / 0.25);
+  }
+}
+
+@keyframes listening-ring {
+  0% {
+    transform: translate(-50%, -50%) scale(0.8);
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.8);
+    opacity: 0;
+  }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@keyframes scanline {
+  0% { transform: translateY(-100vh); }
+  100% { transform: translateY(100vh); }
+}
+
+@keyframes glitch-appear {
+  0% {
+    opacity: 0;
+    transform: translateX(-10px);
+    filter: blur(2px);
+    color: oklch(0.5 0.22 180);
+  }
+  30% {
+    opacity: 0.7;
+    transform: translateX(4px);
+    filter: blur(0);
+    color: oklch(0.95 0.25 142);
+  }
+  60% {
+    transform: translateX(-2px);
+    color: oklch(0.85 0.22 142);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+    filter: blur(0);
+    color: oklch(0.9 0.22 142);
+  }
+}
+
+@keyframes typing-cursor {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@keyframes status-flash {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* ============================================================
+   UTILITY CLASSES
+   ============================================================ */
+
+.font-mono-hack {
+  font-family: "JetBrains Mono", "Geist Mono", monospace;
+  letter-spacing: 0.05em;
+}
+
+.glitch-text {
+  position: relative;
+  animation: glitch-main 0.3s infinite;
+}
+
+.glitch-text::before,
+.glitch-text::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.glitch-text::before {
+  color: oklch(0.7 0.28 180);
+  animation: glitch-text 0.3s infinite;
+}
+
+.glitch-text::after {
+  color: oklch(0.7 0.28 30);
+  animation: glitch-text 0.3s infinite reverse;
+}
+
+.neon-pulse {
+  animation: neon-pulse 2s ease-in-out infinite;
+}
+
+.neon-pulse-strong {
+  animation: neon-pulse-strong 1s ease-in-out infinite;
+}
+
+.avatar-shake {
+  animation: shake 0.1s infinite;
+}
+
+.avatar-speaking-bob {
+  animation: avatar-speak-bob 0.55s ease-in-out infinite;
+}
+
+.avatar-speaking-sway {
+  animation: avatar-speak-sway 0.7s ease-in-out infinite;
+}
+
+.avatar-speaking-pulse {
+  animation: avatar-speak-pulse 0.45s ease-in-out infinite;
+}
+
+.avatar-glow-throb {
+  animation: avatar-glow-throb 0.5s ease-in-out infinite;
+}
+
+.blink {
+  animation: blink 1s step-end infinite;
+}
+
+.status-flash {
+  animation: status-flash 0.8s ease-in-out infinite;
+}
+
+.glitch-appear {
+  animation: glitch-appear 0.4s ease-out forwards;
+}
+
+.scanline-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    oklch(0.85 0.22 142 / 0.015) 2px,
+    oklch(0.85 0.22 142 / 0.015) 4px
+  );
+  pointer-events: none;
+  z-index: 1000;
+}
+
+.scanline-sweep::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 120px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    oklch(0.85 0.22 142 / 0.04),
+    transparent
+  );
+  animation: scanline 4s linear infinite;
+  pointer-events: none;
+  z-index: 999;
+}
+
+.terminal-border {
+  border: 1px solid oklch(0.35 0.12 142);
+  position: relative;
+}
+
+.terminal-border::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 10px oklch(0.85 0.22 142 / 0.1);
+  pointer-events: none;
+}
+
+.neon-text {
+  color: var(--neon-green);
+  text-shadow:
+    0 0 4px oklch(0.85 0.22 142 / 0.8),
+    0 0 10px oklch(0.85 0.22 142 / 0.5),
+    0 0 20px oklch(0.85 0.22 142 / 0.3);
+}
+
+.neon-text-bright {
+  color: oklch(0.95 0.25 142);
+  text-shadow:
+    0 0 6px oklch(0.95 0.25 142 / 0.9),
+    0 0 15px oklch(0.85 0.22 142 / 0.7),
+    0 0 30px oklch(0.85 0.22 142 / 0.4);
+}
+
+.neon-text-dim {
+  color: oklch(0.55 0.15 142);
+  text-shadow: 0 0 4px oklch(0.55 0.15 142 / 0.5);
+}
+
+.mic-button {
+  position: relative;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  border: 2px solid oklch(0.85 0.22 142);
+  background: oklch(0.06 0.03 142);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  box-shadow: 0 0 15px oklch(0.85 0.22 142 / 0.4);
+}
+
+.mic-button:hover {
+  background: oklch(0.1 0.05 142);
+  box-shadow: 0 0 25px oklch(0.85 0.22 142 / 0.7);
+  transform: scale(1.05);
+}
+
+.mic-button.recording {
+  border-color: oklch(0.65 0.25 22);
+  box-shadow: 0 0 15px oklch(0.65 0.25 22 / 0.6), 0 0 40px oklch(0.65 0.25 22 / 0.3);
+  animation: none;
+}
+
+.mic-button.recording::before,
+.mic-button.recording::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  border: 2px solid oklch(0.65 0.25 22 / 0.6);
+  animation: listening-ring 1.5s ease-out infinite;
+}
+
+.mic-button.recording::after {
+  animation-delay: 0.75s;
+}
+
+.listening-rings .ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 2px solid oklch(0.85 0.22 142 / 0.6);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.listening-rings .ring:nth-child(1) {
+  width: 120%;
+  height: 120%;
+  animation: listening-ring 2s ease-out infinite;
+}
+
+.listening-rings .ring:nth-child(2) {
+  width: 140%;
+  height: 140%;
+  animation: listening-ring 2s ease-out 0.5s infinite;
+}
+
+.listening-rings .ring:nth-child(3) {
+  width: 160%;
+  height: 160%;
+  animation: listening-ring 2s ease-out 1s infinite;
+}
+
+.message-user {
+  text-align: right;
+}
+
+.message-ai {
+  text-align: left;
+}
+
+.message-bubble-user {
+  display: inline-block;
+  max-width: 80%;
+  padding: 8px 12px;
+  border: 1px solid oklch(0.35 0.12 142);
+  background: oklch(0.08 0.04 142);
+  color: oklch(0.85 0.22 142);
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.message-bubble-ai {
+  display: inline-block;
+  max-width: 85%;
+  padding: 8px 12px;
+  border: 1px solid oklch(0.45 0.15 142);
+  background: oklch(0.07 0.03 142);
+  color: oklch(0.92 0.22 142);
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+
+.header-bracket::before {
+  content: "[ ";
+  color: oklch(0.55 0.15 142);
+}
+
+.header-bracket::after {
+  content: " ]";
+  color: oklch(0.55 0.15 142);
+}
+
+/* ============================================================
+   LIP MOVEMENT ANIMATIONS
+   ============================================================ */
+
+@keyframes lip-open-close {
+  0%   { d: path("M 20 50 Q 50 52 80 50 Q 50 52 20 50"); }
+  10%  { d: path("M 20 48 Q 50 62 80 48 Q 50 44 20 48"); }
+  20%  { d: path("M 20 46 Q 50 66 80 46 Q 50 38 20 46"); }
+  30%  { d: path("M 20 48 Q 50 60 80 48 Q 50 42 20 48"); }
+  40%  { d: path("M 20 50 Q 50 52 80 50 Q 50 52 20 50"); }
+  50%  { d: path("M 20 47 Q 50 64 80 47 Q 50 40 20 47"); }
+  60%  { d: path("M 20 49 Q 50 58 80 49 Q 50 45 20 49"); }
+  70%  { d: path("M 20 46 Q 50 67 80 46 Q 50 37 20 46"); }
+  80%  { d: path("M 20 48 Q 50 61 80 48 Q 50 43 20 48"); }
+  90%  { d: path("M 20 50 Q 50 53 80 50 Q 50 51 20 50"); }
+  100% { d: path("M 20 50 Q 50 52 80 50 Q 50 52 20 50"); }
+}
+
+@keyframes lip-upper-move {
+  0%   { d: path("M 18 50 Q 50 46 82 50"); }
+  10%  { d: path("M 18 48 Q 50 43 82 48"); }
+  20%  { d: path("M 18 46 Q 50 40 82 46"); }
+  30%  { d: path("M 18 48 Q 50 43 82 48"); }
+  40%  { d: path("M 18 50 Q 50 46 82 50"); }
+  50%  { d: path("M 18 47 Q 50 41 82 47"); }
+  60%  { d: path("M 18 49 Q 50 44 82 49"); }
+  70%  { d: path("M 18 46 Q 50 39 82 46"); }
+  80%  { d: path("M 18 48 Q 50 42 82 48"); }
+  90%  { d: path("M 18 50 Q 50 46 82 50"); }
+  100% { d: path("M 18 50 Q 50 46 82 50"); }
+}
+
+@keyframes lip-lower-move {
+  0%   { d: path("M 18 50 Q 50 54 82 50"); }
+  10%  { d: path("M 18 52 Q 50 62 82 52"); }
+  20%  { d: path("M 18 54 Q 50 68 82 54"); }
+  30%  { d: path("M 18 52 Q 50 61 82 52"); }
+  40%  { d: path("M 18 50 Q 50 54 82 50"); }
+  50%  { d: path("M 18 53 Q 50 65 82 53"); }
+  60%  { d: path("M 18 51 Q 50 58 82 51"); }
+  70%  { d: path("M 18 54 Q 50 69 82 54"); }
+  80%  { d: path("M 18 52 Q 50 62 82 52"); }
+  90%  { d: path("M 18 50 Q 50 55 82 50"); }
+  100% { d: path("M 18 50 Q 50 54 82 50"); }
+}
+
+.lip-upper-speaking {
+  animation: lip-upper-move 0.4s ease-in-out infinite alternate;
+}
+
+.lip-lower-speaking {
+  animation: lip-lower-move 0.4s ease-in-out infinite alternate;
+  animation-delay: 0.05s;
+}
